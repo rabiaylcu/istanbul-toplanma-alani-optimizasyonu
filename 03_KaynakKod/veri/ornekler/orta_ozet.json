@@ -1,0 +1,17 @@
+{
+  "ad": "orta",
+  "ilceler": [
+    "Avcılar",
+    "Zeytinburnu"
+  ],
+  "mahalle": 22,
+  "blok": 726,
+  "alan": 318,
+  "toplam_talep": 719278,
+  "toplam_kapasite": 1041081,
+  "kapasite_orani": 1.447,
+  "eslesmeyen_mahalleler": [],
+  "gecici_barinma": 63680,
+  "yakin20_ort_mesafe_km": 1.04,
+  "yakin20_ort_kapanma_olasiligi": 0.276
+}

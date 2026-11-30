@@ -1,0 +1,16 @@
+{
+  "ad": "kucuk",
+  "ilceler": [
+    "Avcılar"
+  ],
+  "mahalle": 10,
+  "blok": 444,
+  "alan": 196,
+  "toplam_talep": 440934,
+  "toplam_kapasite": 546179,
+  "kapasite_orani": 1.239,
+  "eslesmeyen_mahalleler": [],
+  "gecici_barinma": 34941,
+  "yakin20_ort_mesafe_km": 1.236,
+  "yakin20_ort_kapanma_olasiligi": 0.302
+}
