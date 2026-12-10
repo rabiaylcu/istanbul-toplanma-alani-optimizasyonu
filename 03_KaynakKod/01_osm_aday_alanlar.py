@@ -3,7 +3,8 @@
 -----------------------------------------------------------
 Pilot ilçelerdeki açık alanlar (park, oyun alanı, spor sahası, okul/üniversite
 bahçesi) ve OSM'de AFAD etiketli toplanma noktaları çekilir. Her poligonun alanı
-hesaplanır ve AFAD kişi başı 1,5 m² standardı ile kapasite tahmin edilir.
+hesaplanır ve kişi başı 1,5 m² standardı (JICA, 2002; Uyar ve Töre, 2023) ile
+kapasite tahmin edilir.
 
 Kapasite = alan (m²) x kullanılabilirlik oranı / 1,5
 
