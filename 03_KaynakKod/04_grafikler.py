@@ -6,6 +6,7 @@ sonuclar/sonuclar.json'dan bildiri şekillerini ve Tablo 1'i üretir.
 """
 import csv
 import json
+import locale
 from pathlib import Path
 
 import matplotlib
@@ -36,6 +37,10 @@ plt.rcParams.update({
     "xtick.color": METIN2, "ytick.color": METIN2, "axes.spines.top": False, "axes.spines.right": False,
     "axes.grid": True, "grid.color": IZGARA, "grid.linewidth": 0.6, "figure.dpi": 200, "savefig.bbox": "tight",
 })
+
+# Türkçe ondalık ayırıcı (virgül) eksen etiketlerinde
+locale.setlocale(locale.LC_NUMERIC, "tr_TR.UTF-8")
+plt.rcParams["axes.formatter.use_locale"] = True
 
 V = json.load(open(SONUC / "sonuclar.json", encoding="utf-8"))
 
@@ -74,7 +79,7 @@ def tablo():
 def akis():
     adimlar = [
         ("İBB deprem senaryosu\n(959 mahalle, hasar)", "İlçe nüfusu (2024)\n+ bina sayıları", "OSM açık alanlar\n(park, okul, spor)"),
-        ("Talep blokları\n(1000 kişi)", "Yol kapanma olasılığı\n(hasar → p_ij)", "Aday alan kapasitesi\n(1,5 m²/kişi)"),
+        ("Talep blokları\n(1000 kişi)", "Yol kapanma olasılığı\n(hasar → p_bj)", "Aday alan kapasitesi\n(1,5 m²/kişi)"),
         ("Beklenen mesafe matrisi E[d]\n+ kalabalık (BPR) maliyeti",),
         ("Açgözlü · GA · SA · ACO\n(10 koşu)", "MILP (doğrusal)\n→ alt sınır", "Hibrit MILP+SA\n(önerilen)"),
         ("Performans: sapma, süre, karşılanamayan talep,\n1 km erişim, CVaR (200 Monte Carlo senaryosu)",),
@@ -169,7 +174,7 @@ def sapma_cubuk():
         x = np.arange(len(ornekler)) + (i - 1.5) * w
         ax.bar(x, ort, w - 0.03, yerr=std, color=RENK[isim], label=ETIKET[isim], error_kw=dict(ecolor=METIN2, lw=0.8, capsize=2))
         for xi, v in zip(x, ort):
-            ax.text(xi, v + 1, f"{v:.1f}", ha="center", va="bottom", fontsize=7, color=METIN2)
+            ax.text(xi, v + 1, f"{v:.1f}".replace(".", ","), ha="center", va="bottom", fontsize=7, color=METIN2)
     for k, ad in enumerate(ornekler):
         alt = V[ad]["sonuc"]["MILP"]["alt_sinir"]
         s = sapma(V[ad]["sonuc"]["Acgozlu"]["maliyetler"][0], alt)

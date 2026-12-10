@@ -19,7 +19,7 @@ import time
 from pathlib import Path
 
 ILCELER = ["Avcılar", "Bakırköy", "Zeytinburnu"]
-KISI_BASI_M2 = 1.5          # AFAD toplanma alanı standardı
+KISI_BASI_M2 = 1.5          # JICA (2002) toplanma alanı standardı (Uyar ve Töre, 2023)
 MIN_ALAN_M2 = 400           # çok küçük alanlar elenir
 KULLANILABILIRLIK = {       # alanın ne kadarının insan toplanmasına uygun olduğu (varsayım)
     "assembly_point": 0.9,
