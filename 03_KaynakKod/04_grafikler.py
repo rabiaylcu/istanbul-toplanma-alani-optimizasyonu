@@ -79,7 +79,7 @@ def tablo():
 def akis():
     adimlar = [
         ("İBB deprem senaryosu\n(959 mahalle, hasar)", "İlçe nüfusu (2024)\n+ bina sayıları", "OSM açık alanlar\n(park, okul, spor)"),
-        ("Talep blokları\n(1000 kişi)", "Yol kapanma olasılığı\n(hasar → p_bj)", "Aday alan kapasitesi\n(1,5 m²/kişi)"),
+        ("Talep blokları\n(1000 kişi)", "Yol kapanma olasılığı\n(hasar → $p_{bj}$)", "Aday alan kapasitesi\n(1,5 m²/kişi)"),
         ("Beklenen mesafe matrisi E[d]\n+ kalabalık (BPR) maliyeti",),
         ("Açgözlü · GA · SA · ACO\n(10 koşu)", "MILP (doğrusal)\n→ alt sınır", "Hibrit MILP+SA\n(önerilen)"),
         ("Performans: sapma, süre, karşılanamayan talep,\n1 km erişim, CVaR (200 Monte Carlo senaryosu)",),
