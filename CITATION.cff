@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+type: software
+title: "istanbul-toplanma-alani-optimizasyonu: Istanbul earthquake assembly area assignment: GA, SA, ACO, and hybrid MILP+SA"
+abstract: >-
+  Source code, data and results for assigning neighborhood populations to
+  earthquake assembly areas in Istanbul under road-blockage risk, area capacity
+  and a nonlinear crowding effect. The problem is solved with a genetic
+  algorithm, simulated annealing, ant colony optimization, an exact
+  outer-approximation MILP and a proposed hybrid MILP+SA method. This version
+  accompanies the full paper presented at the 5th BİLSEL International
+  Safranbolu Scientific Research Congress (2026).
+authors:
+  - family-names: Yolcu
+    given-names: Rabia
+    orcid: "https://orcid.org/0009-0000-5802-1873"
+    affiliation: "Karabük University"
+version: 1.0.0
+date-released: "2026-12-21"
+license: MIT
+repository-code: "https://github.com/rabiaylcu/istanbul-toplanma-alani-optimizasyonu"
+keywords:
+  - earthquake
+  - assembly areas
+  - shelter location-allocation
+  - metaheuristics
+  - simulated annealing
+  - mixed-integer linear programming
+  - Istanbul
