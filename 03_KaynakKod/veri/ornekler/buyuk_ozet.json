@@ -12,6 +12,8 @@
   "toplam_kapasite": 2895475,
   "kapasite_orani": 3.083,
   "eslesmeyen_mahalleler": [],
+  "hasar_normalizasyon_maks": 511,
+  "h_maks_ornek": 1.0,
   "gecici_barinma": 92590,
   "yakin20_ort_mesafe_km": 0.965,
   "yakin20_ort_kapanma_olasiligi": 0.213

@@ -31,6 +31,8 @@ LAMBDA = 2.0          # kapanan yolda mesafe çarpanı (alternatif güzergâh)
 # mahalle nüfusu tahmini için ortalama kat sayısı (bina sayısı -> kat alanı göstergesi)
 KAT_AGIRLIK = {"1-4 kat_arasi": 2.5, "5-9 kat_arasi": 7.0, "9-19 kat_arasi": 14.0}
 TOHUM = 2026
+# Hasar düzeyi normalizasyonu: İstanbul genelindeki en yüksek ağır hasarlı bina sayısı (959 mahalle).
+# Böylece aynı mahallenin hasar düzeyi her örnekte aynıdır (hakem önerisi).
 
 TR_BUYUK = str.maketrans("abcçdefgğhıijklmnoöprsştuüvyzâîû", "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZAİU")
 
@@ -115,8 +117,13 @@ def yukle():
     return senaryo, poligonlar, alanlar, nufus
 
 
-def ornek_olustur(ad, ilceler, senaryo, poligonlar, alanlar, nufus):
-    rng = np.random.default_rng(TOHUM)
+def istanbul_maks_agir(senaryo):
+    return max(int(r["cok_agir_hasarli_bina_sayisi"]) + int(r["agir_hasarli_bina_sayisi"]) for r in senaryo.values())
+
+
+def ornek_olustur(ad, ilceler, senaryo, poligonlar, alanlar, nufus, tohum=TOHUM, blok_kisi=BLOK_KISI, cikti=None):
+    """tohum ve blok_kisi duyarlılık analizinde değiştirilir; cikti verilirse oraya yazılır."""
+    rng = np.random.default_rng(tohum)
     ilce_n = {normal(i) for i in ilceler}
 
     # --- mahalleler ---
@@ -134,7 +141,7 @@ def ornek_olustur(ad, ilceler, senaryo, poligonlar, alanlar, nufus):
         mahalleler.append(dict(ilce=ilce, ad=mah, talep=nufus.get((ilce, mah), 0), barinma=int(r["gecici_barinma"]),
                                agir=agir, halkalar=halkalar,
                                lat=sum(p[1] for p in tum) / len(tum), lon=sum(p[0] for p in tum) / len(tum)))
-    maks_agir = max(m["agir"] for m in mahalleler)
+    maks_agir = istanbul_maks_agir(senaryo)
     for m in mahalleler:
         m["h"] = m["agir"] / maks_agir
     h_ort = float(np.mean([m["h"] for m in mahalleler]))
@@ -142,8 +149,8 @@ def ornek_olustur(ad, ilceler, senaryo, poligonlar, alanlar, nufus):
     # --- talep blokları ---
     bloklar = []  # (lat, lon, kisi, mahalle_idx)
     for mi, m in enumerate(mahalleler):
-        tam, kalan = divmod(m["talep"], BLOK_KISI)
-        boyutlar = [BLOK_KISI] * tam + ([kalan] if kalan >= 100 else [])
+        tam, kalan = divmod(m["talep"], blok_kisi)
+        boyutlar = [blok_kisi] * tam + ([kalan] if kalan >= 100 else [])
         if kalan and kalan < 100 and boyutlar:
             boyutlar[-1] += kalan
         for (lat, lon), n in zip(poligonda_nokta(rng, m["halkalar"], len(boyutlar)), boyutlar):
@@ -169,16 +176,18 @@ def ornek_olustur(ad, ilceler, senaryo, poligonlar, alanlar, nufus):
     p = 1 - (1 - BETA * h[b_mah])[:, None] * (1 - BETA * h[a_mah])[None, :] * (1 - GAMMA * h_ort / max(h_ort, 1e-9)) ** d
     ed = d * (1 + p * (LAMBDA - 1))
 
-    CIKTI.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(CIKTI / f"{ad}.npz", d=d, p=p, ed=ed, n=n_b, kap=kap, b_lat=b_lat, b_lon=b_lon,
+    hedef = Path(cikti) if cikti else CIKTI
+    hedef.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(hedef / f"{ad}.npz", d=d, p=p, ed=ed, n=n_b, kap=kap, b_lat=b_lat, b_lon=b_lon,
                         a_lat=a_lat, a_lon=a_lon, b_mah=b_mah, lam=LAMBDA)
     ozet = dict(ad=ad, ilceler=ilceler, mahalle=len(mahalleler), blok=len(bloklar), alan=len(A),
                 toplam_talep=int(n_b.sum()), toplam_kapasite=int(kap.sum()),
                 kapasite_orani=round(float(kap.sum() / n_b.sum()), 3), eslesmeyen_mahalleler=eslesmeyen,
+                hasar_normalizasyon_maks=int(maks_agir), h_maks_ornek=round(float(h.max()), 3),
                 gecici_barinma=int(sum(m["barinma"] for m in mahalleler)),
                 yakin20_ort_mesafe_km=round(float(np.take_along_axis(d, np.argsort(ed, 1)[:, :20], 1).mean()), 3),
                 yakin20_ort_kapanma_olasiligi=round(float(np.take_along_axis(p, np.argsort(ed, 1)[:, :20], 1).mean()), 3))
-    json.dump(ozet, open(CIKTI / f"{ad}_ozet.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    json.dump(ozet, open(hedef / f"{ad}_ozet.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     return ozet
 
 

@@ -15,19 +15,22 @@ Bu depo, aşağıdaki BİLSEL kongre bildirisinin kaynak kodunu, verisini ve son
 Çalışma, Karabük Üniversitesi Yapay Zekâ Mühendisliği yüksek lisans programında, Yapay Zekânın Prensipleri dersi kapsamında hazırlanmıştır.
 
 ### Özet
-Olası bir İstanbul depreminden sonra mahalle nüfusunun toplanma alanlarına atanması problemi ele alınmıştır. Model yol kapanma olasılığını, alan kapasitesini ve doğrusal olmayan kalabalık etkisini birlikte hesaba katar. Problem Genetik Algoritma (GA), Tavlama Benzetimi (SA) ve Karınca Kolonisi Optimizasyonu (ACO) ile ve önerilen hibrit MILP+SA yöntemiyle çözülmüştür. Kalabalık etkisi olmayan modelin MILP optimumu, tüm yöntemler için kanıtlanmış alt sınır olarak kullanılmıştır.
+Olası bir İstanbul depreminden sonra mahalle nüfusunun toplanma alanlarına atanması problemi ele alınmıştır. Model yol kapanma olasılığını, alan kapasitesini ve doğrusal olmayan kalabalık etkisini birlikte hesaba katar. Problem Genetik Algoritma (GA), Tavlama Benzetimi (SA) ve Karınca Kolonisi Optimizasyonu (ACO) ile ve önerilen hibrit MILP+SA yöntemiyle çözülmüştür. Kalabalık terimi dışbükey olduğundan tam problem dış yaklaşım (teğet kesmeli) MILP ile de kesin çözülmüş; bu modelin dual sınırı tüm yöntemler için kanıtlanmış alt sınır olarak kullanılmıştır. Tüm rastgele yöntemler eşit süre bütçesiyle 10'ar kez çalıştırılmıştır.
 
 - **Veri:** İBB Açık Veri Portalı (deprem senaryosu, nüfus, bina sayıları) ve OpenStreetMap (mahalle sınırları, aday toplanma alanları)
 - **Örnekler:** Küçük (Avcılar), Orta (Avcılar + Zeytinburnu), Büyük (Avcılar + Zeytinburnu + Bakırköy)
-- **Sonuç:** Klasik metasezgiseller alt sınırdan ortalama %24–35 uzakta kalırken, hibrit MILP+SA yöntemi bu farkı %3,8–6,3'e indirmektedir.
+- **Sonuç:** Klasik metasezgiseller alt sınırdan ortalama %4,1–25,9 uzakta kalırken, hibrit MILP+SA yöntemi bu farkı %0,007–0,058'e indirmekte ve kesin çözüme 5–20 dakika yerine 70–110 saniyede ulaşmaktadır.
+- **Duyarlılık analizi:** K, U, blok büyüklüğü, alan kapasiteleri, κ, β, γ, λ ve yerleşim tohumu tek tek değiştirilmiştir (`05_duyarlilik.py`).
+
+Hakem değerlendirmesinden sonra kodda yapılan değişiklikler: [`03_KaynakKod/DEGISIKLIKLER.md`](03_KaynakKod/DEGISIKLIKLER.md)
 
 ### Klasör yapısı
 ```text
 03_KaynakKod/            betikler
 03_KaynakKod/veri/       veri dosyaları ve oluşturulan örnekler
-03_KaynakKod/sonuclar/   deney sonuçları (tablo1.md = bildirideki Tablo 1)
+03_KaynakKod/sonuclar/   deney sonuçları (tablo1.md = bildirideki Tablo 1, duyarlilik.md = Tablo 2'nin tüm örnekler için hâli)
 04_Gorseller/            Türkçe şekiller
-04_Gorseller/EN/         bildirideki İngilizce şekiller
+04_Gorseller/en/         bildirideki İngilizce şekiller
 ```
 
 Kurulum ve çalıştırma sırası: [`03_KaynakKod/README.md`](03_KaynakKod/README.md)
@@ -48,19 +51,22 @@ This repository contains the source code, data and results of the following BİL
 The work was carried out in the Artificial Intelligence Engineering MSc program at Karabük University, as part of the Principles of Artificial Intelligence course.
 
 ### Summary
-The study assigns neighborhood populations to assembly areas after a potential Istanbul earthquake. The model jointly accounts for road-blockage probability, area capacity and a nonlinear crowding effect. The problem is solved with a Genetic Algorithm (GA), Simulated Annealing (SA) and Ant Colony Optimization (ACO), and with a proposed hybrid MILP+SA method. The MILP optimum of the crowding-free model serves as a proven lower bound for all methods.
+The study assigns neighborhood populations to assembly areas after a potential Istanbul earthquake. The model jointly accounts for road-blockage probability, area capacity and a nonlinear crowding effect. The problem is solved with a Genetic Algorithm (GA), Simulated Annealing (SA) and Ant Colony Optimization (ACO), and with a proposed hybrid MILP+SA method. Because the crowding term is convex, the full problem is also solved exactly with an outer-approximation (tangent-cut) MILP, whose dual bound serves as a proven lower bound for all methods. All stochastic methods are run 10 times each under an equal time budget.
 
 - **Data:** Istanbul Metropolitan Municipality (IMM) Open Data Portal (earthquake scenario, population, building counts) and OpenStreetMap (neighborhood boundaries, candidate assembly areas)
 - **Instances:** Small (Avcılar), Medium (Avcılar + Zeytinburnu), Large (Avcılar + Zeytinburnu + Bakırköy)
-- **Result:** The classical metaheuristics remain 24–35% above the lower bound on average, whereas the hybrid MILP+SA method reduces the gap to 3.8–6.3%.
+- **Result:** The classical metaheuristics remain 4.1–25.9% above the lower bound on average, whereas the hybrid MILP+SA method reduces the gap to 0.007–0.058% and reaches the exact solution in 70–110 s instead of 5–20 min.
+- **Sensitivity analysis:** K, U, block size, area capacities, κ, β, γ, λ and the placement seed are varied one at a time (`05_duyarlilik.py`).
+
+Changes made to the code after peer review (in Turkish): [`03_KaynakKod/DEGISIKLIKLER.md`](03_KaynakKod/DEGISIKLIKLER.md)
 
 ### Folder structure
 ```text
 03_KaynakKod/            scripts ("source code")
 03_KaynakKod/veri/       data files and generated instances ("data")
-03_KaynakKod/sonuclar/   experiment results ("results"; tablo1.md = Table 1 of the paper)
+03_KaynakKod/sonuclar/   experiment results ("results"; tablo1.md = Table 1 of the paper, duyarlilik.md = Table 2 for all instances)
 04_Gorseller/            figures with Turkish labels ("figures")
-04_Gorseller/EN/         English figures used in the paper
+04_Gorseller/en/         English figures used in the paper
 ```
 File and folder names are in Turkish. The instance files `kucuk`, `orta` and `buyuk` are the small, medium and large instances.
 
