@@ -10,7 +10,9 @@
 
 Bu depo, aşağıdaki BİLSEL kongre bildirisinin kaynak kodunu, verisini ve sonuçlarını içerir:
 
-> **Yolcu, R., Aksın, M., Demiral, E.** *Optimization of Neighborhood–Assembly Area Assignment after a Potential Istanbul Earthquake under Road-Blockage Risk Using Metaheuristic and Hybrid Methods.* 5. BİLSEL Uluslararası Safranbolu Bilimsel Araştırma Kongresi (5th BİLSEL International Safranbolu Scientific Research Congress), 19–20 Aralık 2026, Karabük, Türkiye. Sözlü bildiri. https://bilselkongreleri.com/
+> **Yolcu, R., Aksin, M., Demiral, E.** *Optimization of Neighborhood–Assembly Area Assignment after a Potential Istanbul Earthquake under Road-Blockage Risk Using Metaheuristic and Hybrid Methods.* 5. BİLSEL Uluslararası Safranbolu Bilimsel Araştırma Kongresi (5th BİLSEL International Safranbolu Scientific Research Congress), 19–20 Aralık 2026, Karabük, Türkiye. Kongre Kitabı, ss. 582–599. ISBN: 978-625-8531-88-6. [Tam metin (PDF, s. 667)](https://bilselkongreleri.com/wp-content/uploads/2026/12/5.-Safranbolu-Kongre-Kitabi-1.pdf#page=667)
+
+Kodun ve verinin arşivlenmiş sürümü (Zenodo): [10.5281/zenodo.25502142](https://doi.org/10.5281/zenodo.25502142)
 
 Çalışma, Karabük Üniversitesi Yapay Zekâ Mühendisliği yüksek lisans programında, Yapay Zekânın Prensipleri dersi kapsamında hazırlanmıştır.
 
@@ -46,7 +48,9 @@ Kod MIT lisansı ile paylaşılmıştır ([`LICENSE`](LICENSE)). Veriler kendi l
 
 This repository contains the source code, data and results of the following BİLSEL congress paper:
 
-> **Yolcu, R., Aksın, M., Demiral, E.** *Optimization of Neighborhood–Assembly Area Assignment after a Potential Istanbul Earthquake under Road-Blockage Risk Using Metaheuristic and Hybrid Methods.* 5th BİLSEL International Safranbolu Scientific Research Congress, 19–20 December 2026, Karabük, Türkiye. Oral presentation. https://bilselkongreleri.com/
+> **Yolcu, R., Aksin, M., Demiral, E.** *Optimization of Neighborhood–Assembly Area Assignment after a Potential Istanbul Earthquake under Road-Blockage Risk Using Metaheuristic and Hybrid Methods.* 5th BİLSEL International Safranbolu Scientific Research Congress, 19–20 December 2026, Karabük, Türkiye. Congress Book, pp. 582–599. ISBN: 978-625-8531-88-6. [Full text (PDF, p. 667)](https://bilselkongreleri.com/wp-content/uploads/2026/12/5.-Safranbolu-Kongre-Kitabi-1.pdf#page=667)
+
+Archived version of the code and data (Zenodo): [10.5281/zenodo.25502142](https://doi.org/10.5281/zenodo.25502142)
 
 The work was carried out in the Artificial Intelligence Engineering MSc program at Karabük University, as part of the Principles of Artificial Intelligence course.
 
